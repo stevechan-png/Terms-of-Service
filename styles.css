@@ -138,6 +138,10 @@ body {
   padding: 0;
 }
 
+.terms-list li + li {
+  margin-top: 0.65rem;
+}
+
 .terms-item {
   width: 100%;
   text-align: left;
@@ -231,4 +235,18 @@ body {
   margin: 0 0 1.5rem;
   color: var(--muted);
   font-size: 0.95rem;
+}
+
+.accepted-message {
+  margin: 0 0 1rem;
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.accepted-code {
+  margin: 0 0 1.5rem;
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 0.95rem;
+  color: var(--success);
+  word-break: break-all;
 }
