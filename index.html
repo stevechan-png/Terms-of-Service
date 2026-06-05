@@ -1,178 +1,51 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Battle Ground</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms Of Service</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div id="menu" class="screen active">
-    <div class="menu-card">
-      <h1>Battle Ground</h1>
+  <main class="app">
+    <section id="title-menu" class="panel panel--center">
+      <h1 class="title">Terms Of Service</h1>
+      <button type="button" id="btn-open" class="btn btn--primary">Open</button>
+    </section>
 
-      <label class="field">
-        <span>Player Name</span>
-        <input id="playerName" type="text" maxlength="20" placeholder="Enter your name" autocomplete="off" />
-      </label>
+    <section id="terms-list" class="panel panel--center hidden">
+      <h2 class="subtitle">Terms Of Service</h2>
+      <ul class="terms-list" id="terms-list-items"></ul>
+      <button type="button" id="btn-back-from-list" class="btn btn--ghost">Back</button>
+    </section>
 
-      <button id="btnSolo" class="btn btn-secondary">Play Solo (Test)</button>
-
-      <div class="divider">Multiplayer</div>
-
-      <div class="join-row">
-        <label class="field grow">
-          <span>Join Code</span>
-          <input id="joinCode" type="text" maxlength="6" inputmode="numeric" placeholder="6-digit code" autocomplete="off" />
-        </label>
-        <button type="button" id="btnJoin" class="btn btn-primary">Join Game</button>
+    <section id="term-detail" class="panel hidden">
+      <h2 class="subtitle" id="term-detail-title"></h2>
+      <div id="lock-notice" class="lock-notice hidden" role="alert"></div>
+      <div class="term-scroll term-scroll--long-row" id="term-scroll">
+        <p class="term-body term-body--row" id="term-long-row"></p>
+        <ol class="term-rules" id="term-rules"></ol>
       </div>
-
-      <button type="button" id="btnCreate" class="btn btn-accent">Create Room</button>
-
-      <div id="shareBox" class="share-box hidden">
-        <p class="share-title">Share with friends</p>
-        <div class="share-row">
-          <input id="shareUrl" class="share-input" type="text" readonly />
-          <button type="button" id="btnCopyUrl" class="btn btn-small">Copy link</button>
-        </div>
-        <p class="share-hint">They open this link and use the same room code, or click the link to auto-fill it.</p>
+      <div class="term-actions">
+        <button type="button" id="btn-agree" class="btn btn--success">I agree</button>
+        <button type="button" id="btn-disagree" class="btn btn--danger">I do not agree</button>
       </div>
+      <button type="button" id="btn-back-from-detail" class="btn btn--ghost">Back</button>
+    </section>
 
-      <div class="divider">Account</div>
+    <section id="accepted-screen" class="panel panel--center hidden">
+      <p class="accepted-message" id="accepted-message"></p>
+      <p class="accepted-code" id="accepted-code"></p>
+      <button type="button" id="btn-close-accepted" class="btn btn--primary">Close</button>
+    </section>
 
-      <div id="accountBox" class="account-box">
-        <div id="accountLoggedOut">
-          <label class="field">
-            <span>Username</span>
-            <input id="accUser" type="text" maxlength="20" placeholder="Username" autocomplete="username" />
-          </label>
-          <label class="field">
-            <span>Password</span>
-            <input id="accPass" type="password" maxlength="64" placeholder="Password" autocomplete="current-password" />
-          </label>
-          <div class="account-row">
-            <button type="button" id="btnAccLogin" class="btn btn-primary">Log in</button>
-            <button type="button" id="btnAccCreate" class="btn btn-secondary">Create</button>
-          </div>
-          <p class="help-text">Accounts are saved on this device (localStorage). Not shared across devices.</p>
-        </div>
-        <div id="accountLoggedIn" class="hidden">
-          <p class="account-welcome">Logged in as <strong id="accWho"></strong></p>
-          <button type="button" id="btnAccLogout" class="btn btn-secondary">Log out</button>
-        </div>
-      </div>
+    <section id="denied-screen" class="panel panel--center hidden">
+      <p class="denied-message" id="denied-message"></p>
+      <p class="denied-sub" id="denied-sub"></p>
+      <button type="button" id="btn-close-denied" class="btn btn--primary">Close</button>
+    </section>
+  </main>
 
-      <p id="status" class="status" aria-live="polite"></p>
-      <p class="help-text">No install needed — open this page, create a room, share the link. Works on GitHub Pages.</p>
-    </div>
-  </div>
-
-  <div id="game" class="screen">
-    <div class="hud">
-      <span id="roomLabel"></span>
-      <span class="hint">WASD to move</span>
-      <span id="gameStatus" class="game-status"></span>
-      <button type="button" id="btnStartGame" class="btn btn-small btn-start hidden">Start Game</button>
-      <button type="button" id="btnWeapons" class="btn btn-small">Weapons</button>
-      <button type="button" id="btnSettings" class="btn btn-small">Settings</button>
-      <button type="button" id="btnCopyCode" class="btn btn-small hidden">Copy code</button>
-      <button type="button" id="btnLeave" class="btn btn-small">Leave</button>
-    </div>
-    <p id="gameShareHint" class="game-share-hint hidden"></p>
-    <div id="slainFeed" class="slain-feed hidden" aria-live="polite"></div>
-    <div class="canvas-wrap">
-      <canvas id="canvas" width="800" height="500"></canvas>
-    </div>
-  </div>
-
-  <div id="weaponsModal" class="modal hidden" aria-hidden="true">
-    <div class="modal-card modal-weapons">
-      <h2>Weapons</h2>
-      <div class="modal-scroll">
-        <p class="help-text"><strong>Kills:</strong> <span id="killsLabel">0</span> · <strong>Trait:</strong> <span id="traitLabel">None</span></p>
-
-        <div class="weapons-actions">
-          <button type="button" id="btnRollWeapon" class="btn btn-accent">Roll Weapon</button>
-          <button type="button" id="btnRollTrait" class="btn btn-primary" disabled>Roll Trait (5 kills)</button>
-        </div>
-
-        <div class="divider">Weapons (Backpack)</div>
-        <div id="backpackList" class="backpack-list"></div>
-
-        <div class="divider">Traits</div>
-        <div id="traitList" class="backpack-list"></div>
-      </div>
-      <button type="button" id="btnCloseWeapons" class="btn btn-secondary">Close</button>
-    </div>
-  </div>
-
-  <div id="settingsModal" class="modal hidden" aria-hidden="true">
-    <div class="modal-card">
-      <h2>Settings</h2>
-      <div class="divider">Redeem Codes</div>
-      <label class="field">
-        <span>Code</span>
-        <input id="redeemCode" type="text" maxlength="64" placeholder="Paste code here" autocomplete="off" />
-      </label>
-      <button type="button" id="btnRedeem" class="btn btn-primary">Redeem</button>
-      <p id="redeemStatus" class="status" aria-live="polite"></p>
-      <button type="button" id="btnCloseSettings" class="btn btn-secondary">Close</button>
-    </div>
-  </div>
-
-  <div id="playerMenu" class="modal hidden" aria-hidden="true">
-    <div class="modal-card">
-      <h2 id="playerMenuTitle">Player</h2>
-      <label class="field">
-        <span>Reason (optional)</span>
-        <input id="kickReason" type="text" maxlength="80" placeholder="Why are they being kicked?" autocomplete="off" />
-      </label>
-      <button type="button" id="btnKick" class="btn btn-kick">Kick player</button>
-      <button type="button" id="btnBan" class="btn btn-kick">Ban account (perma)</button>
-      <button type="button" id="btnClosePlayerMenu" class="btn btn-secondary">Cancel</button>
-    </div>
-  </div>
-
-  <div id="winOverlay" class="kicked-overlay hidden" aria-hidden="true">
-    <div class="kicked-card win-card">
-      <p id="winMessage"></p>
-      <p class="help-text">Vote to play the next game (everyone must vote yes).</p>
-      <p id="voteStatus" class="status"></p>
-      <button type="button" id="btnVoteNext" class="btn btn-accent">Play next game?</button>
-    </div>
-  </div>
-
-  <div id="rollOverlay" class="roll-overlay hidden" aria-hidden="true">
-    <div class="roll-overlay-vignette"></div>
-    <div class="roll-card-scene roll-pop-in">
-      <div id="rollCardInner" class="roll-card-inner is-shuffling">
-        <div class="roll-card-face">
-          <p id="rollCardLabel" class="roll-card-label">Rolling…</p>
-          <h3 id="rollFrontName" class="roll-front-name">—</h3>
-          <p id="rollFrontMeta" class="roll-front-meta"></p>
-        </div>
-      </div>
-    </div>
-    <p id="rollRevealText" class="roll-reveal-text"></p>
-    <button type="button" id="btnRollDone" class="btn btn-accent roll-done-btn hidden">Continue</button>
-  </div>
-
-  <div id="kickedOverlay" class="kicked-overlay hidden" aria-hidden="true">
-    <div class="kicked-card">
-      <p id="kickedMessage"></p>
-      <button type="button" id="btnKickedOk" class="btn btn-accent">OK</button>
-    </div>
-  </div>
-
-  <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js" crossorigin="anonymous"></script>
-  <script>
-    if (typeof Peer === "undefined") {
-      document.write(
-        '<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js" crossorigin="anonymous"><\/script>'
-      );
-    }
-  </script>
-  <script src="game.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
